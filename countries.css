@@ -1,0 +1,132 @@
+/* Controls */
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.search-bar {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border-radius: var(--border-radius);
+  padding: 0.5rem 1rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--card-border);
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  width: 100%;
+  padding-left: 0.5rem;
+  font-size: 1rem;
+  color: var(--text-dark);
+  background: transparent;
+}
+
+.region-filter {
+  padding: 0.8rem 1rem;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--card-border);
+  background-color: var(--surface);
+  color: var(--text-dark);
+  font-size: 1rem;
+  box-shadow: 0 4px 14px rgba(31,41,55,0.04);
+  outline: none;
+  cursor: pointer;
+}
+
+/* Grid & Cards */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.country-card {
+  background: var(--surface);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(31,41,55,0.05);
+  transition: transform var(--transition-smooth), box-shadow var(--transition);
+  border: 1px solid var(--card-border);
+}
+
+.country-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(14,165,233,0.08);
+  transition-duration: var(--transition-fast);
+}
+
+.country-flag {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.card-content h3 {
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-gray);
+}
+
+.card-content strong {
+  color: var(--text-dark);
+}
+
+/* States (Loading, Error, Empty) */
+.loading-container, .error-container, .no-results {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: var(--muted-gray);
+}
+
+.spinner {
+  border: 4px solid rgba(86,204,242,0.12);
+  border-top: 4px solid var(--accent-sky-600, #0ea5e9);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+.error-text { color: #d32f2f; margin-bottom: 1rem; }
+
+.retry-btn {
+  background: linear-gradient(90deg, var(--accent-sky) 0%, var(--accent-sky-600, #0ea5e9) 100%);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(14,165,233,0.12);
+  transition: transform var(--transition-fast), filter var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.retry-btn:hover { filter: brightness(0.96); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(14,165,233,0.16); }
+
+.no-results-sub { font-size: 0.9rem; color: var(--text-gray); margin-top: 0.5rem; }
